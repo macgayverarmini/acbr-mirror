@@ -42,6 +42,16 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+02/12/2026
+-- ACBrNFSeXClass/Equiplano.GravarXml --
+[*] ACBR-10334 - Alterações visando adequar a NT 009 e ao RPS 2.1
+  Por: Italo Giurizzato Junior
+-- ACBrNFSeXServicos --
+[*] Correção da URL de homologação das cidades: Mateus Leme/MG e Pará de Minas/MG.
+  Por: Italo Giurizzato Junior
+[*] Cidades que aderiram o Emissor Nacional.
+  Por: Italo Giurizzato Junior
+
 01/12/2026
 -- ACBrNFSeXServicos --
 [*] ACBR-10347 - O município de Sorriso/MT aderiu ao Padrão Nacional
