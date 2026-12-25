@@ -1,38 +1,39 @@
 {******************************************************************************}
 { Projeto: Componentes ACBr                                                    }
-{  Biblioteca multiplataforma de componentes Delphi para interação com equipa- }
-{ mentos de Automação Comercial utilizados no Brasil                           }
+{  Biblioteca multiplataforma de componentes Delphi para interacao com equipa- }
+{ mentos de Automacao Comercial utilizados no Brasil                           }
 {                                                                              }
 { Direitos Autorais Reservados (c) 2026 Daniel Simoes de Almeida               }
 {                                                                              }
-{ Colaboradores nesse arquivo: Italo Giurizzato Junior                         }
+{ Colaboradores nesse arquivo: Jonathas Duarte Pereira                         }
+{                              Italo Giurizzato Junior                         }
 {                                                                              }
-{  Você pode obter a última versão desse arquivo na pagina do  Projeto ACBr    }
+{  Voce pode obter a ultima versao desse arquivo na pagina do Projeto ACBr     }
 { Componentes localizado em      http://www.sourceforge.net/projects/acbr      }
 {                                                                              }
-{  Esta biblioteca é software livre; você pode redistribuí-la e/ou modificá-la }
-{ sob os termos da Licença Pública Geral Menor do GNU conforme publicada pela  }
-{ Free Software Foundation; tanto a versão 2.1 da Licença, ou (a seu critério) }
-{ qualquer versão posterior.                                                   }
+{  Esta biblioteca e software livre; voce pode redistribui-la e/ou modifica-la }
+{ sob os termos da Licenca Publica Geral Menor do GNU conforme publicada pela  }
+{ Free Software Foundation; tanto a versao 2.1 da Licenca, ou (a seu criterio) }
+{ qualquer versao posterior.                                                   }
 {                                                                              }
-{  Esta biblioteca é distribuída na expectativa de que seja útil, porém, SEM   }
-{ NENHUMA GARANTIA; nem mesmo a garantia implícita de COMERCIABILIDADE OU      }
-{ ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA. Consulte a Licença Pública Geral Menor}
-{ do GNU para mais detalhes. (Arquivo LICENÇA.TXT ou LICENSE.TXT)              }
+{  Esta biblioteca e distribuida na expectativa de que seja util, porem, SEM   }
+{ NENHUMA GARANTIA; nem mesmo a garantia implicita de COMERCIABILIDADE OU      }
+{ ADEQUACAO A UMA FINALIDADE ESPECIFICA. Consulte a Licenca Publica Geral Menor}
+{ do GNU para mais detalhes. (Arquivo LICENCA.TXT ou LICENSE.TXT)              }
 {                                                                              }
-{  Você deve ter recebido uma cópia da Licença Pública Geral Menor do GNU junto}
-{ com esta biblioteca; se não, escreva para a Free Software Foundation, Inc.,  }
-{ no endereço 59 Temple Street, Suite 330, Boston, MA 02111-1307 USA.          }
-{ Você também pode obter uma copia da licença em:                              }
+{  Voce deve ter recebido uma copia da Licenca Publica Geral Menor do GNU junto}
+{ com esta biblioteca; se nao, escreva para a Free Software Foundation, Inc.,  }
+{ no endereco 59 Temple Street, Suite 330, Boston, MA 02111-1307 USA.          }
+{ Voce tambem pode obter uma copia da licenca em:                              }
 { http://www.opensource.org/licenses/lgpl-license.php                          }
 {                                                                              }
-{ Daniel Simões de Almeida - daniel@projetoacbr.com.br - www.projetoacbr.com.br}
-{       Rua Coronel Aureliano de Camargo, 963 - Tatuí - SP - 18270-170         }
+{ Daniel Simoes de Almeida - daniel@projetoacbr.com.br - www.projetoacbr.com.br}
+{       Rua Coronel Aureliano de Camargo, 963 - Tatui - SP - 18270-170         }
 {******************************************************************************}
 
 {$I ACBr.inc}
 
-unit ACBrNFAgNotasFiscais;
+unit ACBrNFGasNotasFiscais;
 
 interface
 
@@ -41,24 +42,23 @@ uses
   ACBrBase,
   ACBrXmlBase,
   ACBrDFe.Conversao,
-  ACBrNFAgConfiguracoes, ACBrNFAg.Classes,
-  ACBrNFAg.IniReader, ACBrNFAg.IniWriter,
-  ACBrNFAg.XmlReader, ACBrNFAg.XmlWriter;
+  ACBrNFGasConfiguracoes, ACBrNFGas.Classes,
+  ACBrNFGas.IniReader, ACBrNFGas.IniWriter,
+  ACBrNFGas.XmlReader, ACBrNFGas.XmlWriter;
 
 type
-
   { TNotaFiscal }
 
   TNotaFiscal = class(TCollectionItem)
   private
-    FNFAg: TNFAg;
+    FNFGas: TNFGas;
     // Xml
-    FNFAgW: TNFAgXmlWriter;
-    FNFAgR: TNFAgXmlReader;
+    FNFGasW: TNFGasXmlWriter;
+    FNFGasR: TNFGasXmlReader;
     // Ini
-    FNFAgIniR: TNFAgIniReader;
-    FNFAgIniW: TNFAgIniWriter;
-    FConfiguracoes: TConfiguracoesNFAg;
+    FNFGasIniR: TNFGasIniReader;
+    FNFGasIniW: TNFGasIniWriter;
+    FConfiguracoes: TConfiguracoesNFGas;
     FXMLAssinado: string;
     FXMLOriginal: string;
     FAlertas: string;
@@ -94,7 +94,7 @@ type
 
     function LerXML(const AXML: string): Boolean;
     function LerArqIni(const AIniString: string): Boolean;
-    function GerarNFAgIni: string;
+    function GerarNFGasIni: string;
 
     function GerarXML: string;
     function GravarXML(const NomeArquivo: string = ''; const PathArquivo: string = ''): Boolean;
@@ -106,14 +106,13 @@ type
       sReplyTo: TStrings = nil; ManterPDFSalvo: Boolean = True;
       sBCC: Tstrings = nil);
 
-    function CalcularNomeArquivoCompleto(NomeArquivo: string = '';
-      PathArquivo: string = ''): string;
+    function CalcularNomeArquivoCompleto(NomeArquivo: string = ''; PathArquivo: string = ''): string;
 
     property NomeArq: string read FNomeArq write FNomeArq;
-    property NFAg: TNFAg read FNFAg;
+    property NFGas: TNFGas read FNFGas;
 
     // Atribuir a "XML", faz o componente transferir os dados lido para as propriedades internas e "XMLAssinado"
-    property XML: string read FXMLOriginal   write SetXML;
+    property XML: string read FXMLOriginal write SetXML;
     // Atribuir a "XMLOriginal", reflete em XMLAssinado, se existir a tag de assinatura
     property XMLOriginal: string read FXMLOriginal write SetXMLOriginal;      // Sempre deve estar em UTF8
     property XMLAssinado: string read GetXMLAssinado write FXMLAssinado;      // Sempre deve estar em UTF8
@@ -134,20 +133,20 @@ type
 
   TNotasFiscais = class(TOwnedCollection)
   private
-    FACBrNFAg: TComponent;
-    FConfiguracoes: TConfiguracoesNFAg;
+    FACBrNFGas: TComponent;
+    FConfiguracoes: TConfiguracoesNFGas;
 
     function GetItem(Index: Integer): TNotaFiscal;
     procedure SetItem(Index: Integer; const Value: TNotaFiscal);
 
-    procedure VerificarDANFAg;
+    procedure VerificarDANFGas;
   public
     constructor Create(AOwner: TPersistent; ItemClass: TCollectionItemClass);
 
     function Add: TNotaFiscal;
     function Insert(Index: Integer): TNotaFiscal;
 
-    procedure GerarNFAg;
+    procedure GerarNFGas;
     procedure Assinar;
     procedure Validar;
     function VerificarAssinatura(out Erros: string): Boolean;
@@ -158,11 +157,11 @@ type
     procedure ImprimirPDF;
     procedure ImprimirResumidoPDF;
 
-    // Incluido o Parametro AGerarNFAg que determina se após carregar os dados da NFAg
-    // para o componente, será gerado ou não novamente o XML da NFAg.
-    function LoadFromFile(const CaminhoArquivo: string; AGerarNFAg: Boolean = False): Boolean;
-    function LoadFromStream(AStream: TStringStream; AGerarNFAg: Boolean = False): Boolean;
-    function LoadFromString(const AXMLString: string; AGerarNFAg: Boolean = False): Boolean;
+    // Incluido o Parametro AGerarNFGas que determina se após carregar os dados da NFGas
+    // para o componente, será gerado ou não novamente o XML da NFGas.
+    function LoadFromFile(const CaminhoArquivo: string; AGerarNFGas: Boolean = False): Boolean;
+    function LoadFromStream(AStream: TStringStream; AGerarNFGas: Boolean = False): Boolean;
+    function LoadFromString(const AXMLString: string; AGerarNFGas: Boolean = False): Boolean;
     function LoadFromIni(const AIniString: string): Boolean;
 
     function GerarIni: string;
@@ -170,7 +169,7 @@ type
 
     function GetNamePath: string; override;
 
-    property ACBrNFAg: TComponent read FACBrNFAg;
+    property ACBrNFGas: TComponent read FACBrNFGas;
     property Items[Index: Integer]: TNotaFiscal read GetItem write SetItem; default;
   end;
 
@@ -185,9 +184,9 @@ uses
   ACBrUtil.FilesIO,
   ACBrUtil.DateTime,
   ACBrDFeUtil,
-  ACBrNFAg,
-  ACBrNFAg.Conversao,
-  ACBrNFAg.ValidarRegrasdeNegocio,
+  ACBrNFGas,
+  ACBrNFGas.ValidarRegrasdeNegocio,
+  ACBrNFGas.Conversao,
   ACBrXmlDocument;
 
 { TNotaFiscal }
@@ -196,60 +195,60 @@ constructor TNotaFiscal.Create(Collection2: TCollection);
 begin
   inherited Create(Collection2);
 
-  FNFAg := TNFAg.Create;
+  FNFGas := TNFGas.Create;
   // Xml
-  FNFAgW := TNFAgXmlWriter.Create(FNFAg);
-  FNFAgR := TNFAgXmlReader.Create(FNFAg);
+  FNFGasW := TNFGasXmlWriter.Create(FNFGas);
+  FNFGasR := TNFGasXmlReader.Create(FNFGas);
   // Ini
-  FNFAgIniR := TNFAgIniReader.Create(FNFAg);
-  FNFAgIniW := TNFAgIniWriter.Create(FNFAg);
+  FNFGasIniR := TNFGasIniReader.Create(FNFGas);
+  FNFGasIniW := TNFGasIniWriter.Create(FNFGas);
 
-  FConfiguracoes := TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg).Configuracoes;
+  FConfiguracoes := TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas).Configuracoes;
 
-  FNFAg.Ide.verProc := 'ACBrNFAg';
+  FNFGas.Ide.verProc := 'ACBrNFGas';
 
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    FNFAg.Ide.modelo := 75;
-    FNFAg.infNFAg.Versao := VersaoNFAgToDbl(Configuracoes.Geral.VersaoDF);
-    FNFAg.Ide.tpAmb := TACBrTipoAmbiente(Configuracoes.WebServices.Ambiente);
-    FNFAg.Ide.tpEmis := TACBrTipoEmissao(Configuracoes.Geral.FormaEmissao);
+    FNFGas.Ide.modelo := 76;
+    FNFGas.infNFGas.Versao := VersaoNFGasToDbl(Configuracoes.Geral.VersaoDF);
+    FNFGas.Ide.tpAmb := TACBrTipoAmbiente(Configuracoes.WebServices.Ambiente);
+    FNFGas.Ide.tpEmis := TACBrTipoEmissao(Configuracoes.Geral.FormaEmissao);
   end;
 end;
 
 destructor TNotaFiscal.Destroy;
 begin
   // Xml
-  FNFAgW.Free;
-  FNFAgR.Free;
+  FNFGasW.Free;
+  FNFGasR.Free;
   // Ini
-  FNFAgIniR.Free;
-  FNFAgIniW.Free;
+  FNFGasIniR.Free;
+  FNFGasIniW.Free;
 
-  FNFAg.Free;
+  FNFGas.Free;
 
   inherited Destroy;
 end;
 
 procedure TNotaFiscal.Imprimir;
 begin
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    if not Assigned(DANFAg) then
-      raise EACBrNFAgException.Create('Componente DANFAg não associado.')
+    if not Assigned(DANFGas) then
+      raise EACBrNFGasException.Create('Componente DANFGas não associado.')
     else
-      DANFAg.ImprimirDANFAg(NFAg);
+      DANFGas.ImprimirDANFGas(NFGas);
   end;
 end;
 
 procedure TNotaFiscal.ImprimirPDF;
 begin
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    if not Assigned(DANFAg) then
-      raise EACBrNFAgException.Create('Componente DANFAg não associado.')
+    if not Assigned(DANFGas) then
+      raise EACBrNFGasException.Create('Componente DANFGas não associado.')
     else
-      DANFAg.ImprimirDANFAgPDF(NFAg);
+      DANFGas.ImprimirDANFGasPDF(NFGas);
   end;
 end;
 
@@ -260,10 +259,10 @@ var
   Document: TACBrXmlDocument;
   ANode, SignatureNode, ReferenceNode, X509DataNode: TACBrXmlNode;
 begin
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
     if not Assigned(SSL.AntesDeAssinar) then
-      SSL.ValidarCNPJCertificado( NFAg.Emit.CNPJ );
+      SSL.ValidarCNPJCertificado(NFGas.Emit.CNPJ);
   end;
 
   // Gera novamente, para processar propriedades que podem ter sido modificadas
@@ -272,10 +271,9 @@ begin
   // XML já deve estar em UTF8, para poder ser assinado //
   XMLUTF8 := ConverteXMLtoUTF8(XMLStr);
 
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    FXMLAssinado := SSL.Assinar(String(XMLUTF8), 'NFAg', 'infNFAg');
-    // SSL.Assinar() sempre responde em UTF8...
+    FXMLAssinado := SSL.Assinar(String(XMLUTF8), 'NFGas', 'infNFGas');
     FXMLOriginal := FXMLAssinado;
 
     Document := TACBrXmlDocument.Create;
@@ -295,15 +293,15 @@ begin
           X509DataNode := SignatureNode.Childrens.FindAnyNs('KeyInfo')
                                        .Childrens.FindAnyNs('X509Data');
 
-          NFAg.Signature.URI := ObterConteudoTag(ReferenceNode.Attributes.Items['URI']);
+          NFGas.Signature.URI := ObterConteudoTag(ReferenceNode.Attributes.Items['URI']);
 
-          NFAg.Signature.DigestValue :=
+          NFGas.Signature.DigestValue :=
             ObterConteudoTag(ReferenceNode.Childrens.FindAnyNs('DigestValue'), tcStr);
 
-          NFAg.Signature.SignatureValue :=
+          NFGas.Signature.SignatureValue :=
             ObterConteudoTag(SignatureNode.Childrens.FindAnyNs('SignatureValue'), tcStr);
 
-          NFAg.Signature.X509Certificate :=
+          NFGas.Signature.X509Certificate :=
             ObterConteudoTag(X509DataNode.Childrens.FindAnyNs('X509Certificate'), tcStr);
         end;
       end;
@@ -311,7 +309,7 @@ begin
       FreeAndNil(Document);
     end;
 
-    NFAg.infNFAgSupl.qrCodNFAg := GetURLQRCode(NFAg);
+    NFGas.infNFGasSupl.qrCodNFGas := GetURLQRCode(NFGas);
     GerarXML;
 
     if Configuracoes.Arquivos.Salvar then
@@ -330,25 +328,25 @@ end;
 procedure TNotaFiscal.Validar;
 var
   Erro, AXML: string;
-  NotaEhValida{, ok}: Boolean;
-  ALayout: TLayOut;
+  NotaEhValida: Boolean;
+  ALayout: TLayOutNFGas;
   VerServ: Real;
 begin
   AXML := FXMLAssinado;
   if AXML = '' then
     AXML := XMLOriginal;
 
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    VerServ := FNFAg.infNFAg.Versao;
-    ALayout := LayNFAgRecepcao;
+    VerServ := FNFGas.infNFGas.Versao;
+    ALayout := LayNFGasRecepcao;
 
     // Extraindo apenas os dados da NFAg (sem NFAgProc)
-    AXML := ObterDFeXML(AXML, 'NFAg', ACBRNFAG_NAMESPACE);
+    AXML := ObterDFeXML(AXML, 'NFGas', ACBRNFGAS_NAMESPACE);
 
     if EstaVazio(AXML) then
     begin
-      Erro := ACBrStr('NFAg não encontrada no XML');
+      Erro := ACBrStr('NFGas não encontrada no XML');
       NotaEhValida := False;
     end
     else
@@ -357,10 +355,11 @@ begin
     if not NotaEhValida then
     begin
       FErroValidacao := ACBrStr('Falha na validação dos dados da nota: ') +
-        IntToStr(NFAg.Ide.nNF) + sLineBreak + FAlertas;
+        IntToStr(NFGas.Ide.nNF) + sLineBreak + FAlertas;
+
       FErroValidacaoCompleto := FErroValidacao + sLineBreak + Erro;
 
-      raise EACBrNFAgException.CreateDef(
+      raise EACBrNFGasException.CreateDef(
         IfThen(Configuracoes.Geral.ExibirErroSchema, ErroValidacaoCompleto,
           ErroValidacao));
     end;
@@ -376,23 +375,23 @@ begin
   if AXML = '' then
     AXML := XMLOriginal;
 
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    // Extraindo apenas os dados da NFAg (sem NFAgProc)
-    AXML := ObterDFeXML(AXML, 'NFAg', ACBRNFAG_NAMESPACE);
+    // Extraindo apenas os dados da NFGas (sem NFGasProc)
+    AXML := ObterDFeXML(AXML, 'NFGas', ACBRNFGAS_NAMESPACE);
 
     if EstaVazio(AXML) then
     begin
-      Erro := ACBrStr('NFAg não encontrada no XML');
+      Erro := ACBrStr('NFGas não encontrada no XML');
       AssEhValida := False;
     end
     else
-      AssEhValida := SSL.VerificarAssinatura(AXML, Erro, 'infNFAg');
+      AssEhValida := SSL.VerificarAssinatura(AXML, Erro, 'infNFGas');
 
     if not AssEhValida then
     begin
       FErroValidacao := ACBrStr('Falha na validação da assinatura da nota: ') +
-        IntToStr(NFAg.Ide.nNF) + sLineBreak + Erro;
+        IntToStr(NFGas.Ide.nNF) + sLineBreak + Erro;
     end;
   end;
 
@@ -402,15 +401,15 @@ end;
 function TNotaFiscal.ValidarRegrasdeNegocios: Boolean;
 var
   Agora: TDateTime;
-  FValidarRegras: TNFAgValidarRegras;
+  FValidarRegras: TNFGasValidarRegras;
 begin
   // Converte o DateTime do Sistema para o TimeZone configurado, para evitar
   // divergência de Fuso Horário.
-  Agora := DataHoraTimeZoneModoDeteccao(TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg));
+  Agora := DataHoraTimeZoneModoDeteccao(TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas));
 
-  FValidarRegras := TNFAgValidarRegras.Create(FNFAg);
+  FValidarRegras := TNFGasValidarRegras.Create(FNFGas);
 
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
     FValidarRegras.VersaoDF := Configuracoes.Geral.VersaoDF;
     FValidarRegras.Ambiente := Configuracoes.WebServices.Ambiente;
@@ -428,27 +427,28 @@ function TNotaFiscal.LerXML(const AXML: string): Boolean;
 begin
   XMLOriginal := AXML;
 
-  FNFAgR.Arquivo := XMLOriginal;
-  FNFAgR.LerXml;
+  FNFGasR.Arquivo := XMLOriginal;
+  FNFGasR.LerXml;
+
   Result := True;
 end;
 
 function TNotaFiscal.LerArqIni(const AIniString: string): Boolean;
 begin
-  FNFAgIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
-  FNFAgIniR.Ambiente := Integer(FConfiguracoes.WebServices.Ambiente);
-  FNFAgIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
+  FNFGasIniR.VersaoDF := FConfiguracoes.Geral.VersaoDF;
+  FNFGasIniR.Ambiente := StrToIntDef(TipoAmbienteToStr(FConfiguracoes.WebServices.Ambiente), 2);
+  FNFGasIniR.tpEmis := FConfiguracoes.Geral.FormaEmissaoCodigo;
 
-  FNFAgIniR.LerIni(AIniString);
+  FNFGasIniR.LerIni(AIniString);
 
   GerarXML;
 
   Result := True;
 end;
 
-function TNotaFiscal.GerarNFAgIni: string;
+function TNotaFiscal.GerarNFGasIni: string;
 begin
-  Result := FNFAgIniW.GravarIni;
+  Result := FNFGasIniW.GravarIni;
 end;
 
 function TNotaFiscal.GravarXML(const NomeArquivo: string; const PathArquivo: string): Boolean;
@@ -458,7 +458,7 @@ begin
 
   FNomeArq := CalcularNomeArquivoCompleto(NomeArquivo, PathArquivo);
 
-  Result := TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg).Gravar(FNomeArq, FXMLOriginal);
+  Result := TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas).Gravar(FNomeArq, FXMLOriginal);
 end;
 
 function TNotaFiscal.GravarStream(AStream: TStream): Boolean;
@@ -478,60 +478,60 @@ procedure TNotaFiscal.EnviarEmail(const sPara, sAssunto: string; sMensagem: TStr
 var
   NomeArqTemp: string;
   AnexosEmail: TStrings;
-  StreamNFAg: TMemoryStream;
+  StreamNFGas: TMemoryStream;
 begin
-  if not Assigned(TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg).MAIL) then
-    raise EACBrNFAgException.Create('Componente ACBrMail não associado');
+  if not Assigned(TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas).MAIL) then
+    raise EACBrNFGasException.Create('Componente ACBrMail não associado');
 
   AnexosEmail := TStringList.Create;
-  StreamNFAg := TMemoryStream.Create;
+  StreamNFGas := TMemoryStream.Create;
   try
     AnexosEmail.Clear;
 
     if Assigned(Anexos) then
       AnexosEmail.Assign(Anexos);
 
-    with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+    with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
     begin
-      Self.GravarStream(StreamNFAg);
+      Self.GravarStream(StreamNFGas);
 
       if (EnviaPDF) then
       begin
-        if Assigned(DANFAg) then
+        if Assigned(DANFGas) then
         begin
-          DANFAg.ImprimirDANFAgPDF(FNFAg);
-          NomeArqTemp := PathWithDelim(DANFAg.PathPDF) + NumID + '-NFAg.pdf';
+          DANFGas.ImprimirDANFGasPDF(FNFGas);
+          NomeArqTemp := PathWithDelim(DANFGas.PathPDF) + NumID + '-NFGas.pdf';
           AnexosEmail.Add(NomeArqTemp);
         end;
       end;
 
-      EnviarEmail( sPara, sAssunto, sMensagem, sCC, AnexosEmail, StreamNFAg,
-                   NumID +'-NFAg.xml', sReplyTo, sBCC);
+      EnviarEmail( sPara, sAssunto, sMensagem, sCC, AnexosEmail, StreamNFGas,
+                   NumID +'-NFGas.xml', sReplyTo, sBCC);
     end;
   finally
     if not ManterPDFSalvo then
       DeleteFile(NomeArqTemp);
 
     AnexosEmail.Free;
-    StreamNFAg.Free;
+    StreamNFGas.Free;
   end;
 end;
 
 function TNotaFiscal.GerarXML: string;
 var
-  IdAnterior : string;
+  IdAnterior: string;
 begin
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    IdAnterior := NFAg.infNFAg.ID;
+    IdAnterior := FNFGas.infNFGas.ID;
 
-    FNFAgW.Opcoes.FormatoAlerta  := Configuracoes.Geral.FormatoAlerta;
-    FNFAgW.Opcoes.RetirarAcentos := Configuracoes.Geral.RetirarAcentos;
-    FNFAgW.Opcoes.RetirarEspacos := Configuracoes.Geral.RetirarEspacos;
-    FNFAgW.Opcoes.IdentarXML := Configuracoes.Geral.IdentarXML;
-    FNFAgW.Opcoes.NormatizarMunicipios  := Configuracoes.Arquivos.NormatizarMunicipios;
-    FNFAgW.Opcoes.PathArquivoMunicipios := Configuracoes.Arquivos.PathArquivoMunicipios;
-    FNFAgW.Opcoes.QuebraLinha := Configuracoes.WebServices.QuebradeLinha;
+    FNFGasW.Opcoes.FormatoAlerta := Configuracoes.Geral.FormatoAlerta;
+    FNFGasW.Opcoes.RetirarAcentos := Configuracoes.Geral.RetirarAcentos;
+    FNFGasW.Opcoes.RetirarEspacos := Configuracoes.Geral.RetirarEspacos;
+    FNFGasW.Opcoes.IdentarXML := Configuracoes.Geral.IdentarXML;
+    FNFGasW.Opcoes.NormatizarMunicipios := Configuracoes.Arquivos.NormatizarMunicipios;
+    FNFGasW.Opcoes.PathArquivoMunicipios := Configuracoes.Arquivos.PathArquivoMunicipios;
+    FNFGasW.Opcoes.QuebraLinha := Configuracoes.WebServices.QuebradeLinha;
 
     TimeZoneConf.Assign( Configuracoes.WebServices.TimeZoneConf );
 
@@ -539,26 +539,26 @@ begin
       Ao gerar o XML as tags e atributos tem que ser exatamente os da configuração
     }
     {
-    FNFAgW.VersaoDF := Configuracoes.Geral.VersaoDF;
-    FNFAgW.ModeloDF := 75;
-    FNFAgW.tpAmb := TACBrTipoAmbiente(Configuracoes.WebServices.Ambiente);
-    FNFAgW.tpEmis := TACBrTipoEmissao(Configuracoes.Geral.FormaEmissao);
+    FNFGasW.VersaoDF := Configuracoes.Geral.VersaoDF;
+    FNFGasW.ModeloDF := 76;
+    FNFGasW.tpAmb := TACBrTipoAmbiente(Configuracoes.WebServices.Ambiente);
+    FNFGasW.tpEmis := TACBrTipoEmissao(Configuracoes.Geral.FormaEmissao);
     }
-    FNFAgW.idCSRT := Configuracoes.RespTec.IdCSRT;
-    FNFAgW.CSRT   := Configuracoes.RespTec.CSRT;
+    FNFGasW.idCSRT := Configuracoes.RespTec.IdCSRT;
+    FNFGasW.CSRT   := Configuracoes.RespTec.CSRT;
   end;
 
-  FNFAgW.GerarXml;
+  FNFGasW.GerarXml;
   //DEBUG
-  //WriteToTXT('c:\temp\Notafiscal.xml', FNFAgW.Document.Xml, False, False);
+  //WriteToTXT('c:\temp\Notafiscal.xml', FNFGasW.Document.Xml, False, False);
 
-  XMLOriginal := FNFAgW.Document.Xml;
+  XMLOriginal := FNFGasW.Document.Xml;
 
   { XML gerado pode ter nova Chave e ID, então devemos calcular novamente o
     nome do arquivo, mantendo o PATH do arquivo carregado }
-  FAlertas := ACBrStr( FNFAgW.ListaDeAlertas.Text );
+  FAlertas := ACBrStr(FNFGasW.ListaDeAlertas.Text);
 
-  if (NaoEstaVazio(FNomeArq) and (IdAnterior <> FNFAg.infNFAg.ID)) then
+  if NaoEstaVazio(FNomeArq) and (IdAnterior <> FNFGas.infNFGas.ID) then
     FNomeArq := CalcularNomeArquivoCompleto('', ExtractFilePath(FNomeArq));
 
   Result := FXMLOriginal;
@@ -568,26 +568,26 @@ function TNotaFiscal.CalcularNomeArquivo: string;
 var
   xID: string;
 begin
-  xID := Self.NumID;
+  xID := NumID;
 
   if EstaVazio(xID) then
-    raise EACBrNFAgException.Create('ID Inválido. Impossível Salvar XML');
+    raise EACBrNFGasException.Create('ID Inválido. Impossível Salvar XML');
 
-  Result := xID + '-NFAg.xml';
+  Result := xID + '-NFGas.xml';
 end;
 
 function TNotaFiscal.CalcularPathArquivo: string;
 var
   Data: TDateTime;
 begin
-  with TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg) do
+  with TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas) do
   begin
-    if Configuracoes.Arquivos.EmissaoPathNFAg then
-      Data := FNFAg.Ide.dhEmi
+    if Configuracoes.Arquivos.EmissaoPathNFGas then
+      Data := FNFGas.Ide.dhEmi
     else
       Data := Now;
 
-    Result := PathWithDelim(Configuracoes.Arquivos.GetPathNFAg(Data, FNFAg.Emit.CNPJ));
+    Result := PathWithDelim(Configuracoes.Arquivos.GetPathNFGas(Data, FNFGas.Emit.CNPJ));
   end;
 end;
 
@@ -617,57 +617,57 @@ end;
 function TNotaFiscal.ValidarConcatChave: Boolean;
 var
   wAno, wMes, wDia: word;
-  chaveNFAg : string;
+  chaveNFGas : string;
 begin
-  DecodeDate(NFAg.ide.dhEmi, wAno, wMes, wDia);
+  DecodeDate(NFGas.ide.dhEmi, wAno, wMes, wDia);
 
-  chaveNFAg := RemoverLiteralChave(NFAg.infNFAg.ID);
+  chaveNFGas := RemoverLiteralChave(NFGas.infNFGas.ID);
   {(*}
   Result := not
-    ((Copy(chaveNFAg, 1, 2) <> IntToStrZero(NFAg.Ide.cUF, 2)) or
-    (Copy(chaveNFAg, 3, 2)  <> Copy(FormatFloat('0000', wAno), 3, 2)) or
-    (Copy(chaveNFAg, 5, 2)  <> FormatFloat('00', wMes)) or
-    (Copy(chaveNFAg, 7, 14)<> PadLeft(OnlyCPFCNPJAlphaNum(NFAg.Emit.CNPJ), 14, '0')) or
-    (Copy(chaveNFAg, 21, 2) <> IntToStrZero(NFAg.Ide.modelo, 2)) or
-    (Copy(chaveNFAg, 23, 3) <> IntToStrZero(NFAg.Ide.serie, 3)) or
-    (Copy(chaveNFAg, 26, 9) <> IntToStrZero(NFAg.Ide.nNF, 9)) or
-    (Copy(chaveNFAg, 35, 1) <> TipoEmissaoToStr(NFAg.Ide.tpEmis)) or
-    (Copy(chaveNFAg, 36, 1) <> SiteAutorizadorToStr(NFAg.Ide.nSiteAutoriz)) or
-    (Copy(chaveNFAg, 37, 7) <> IntToStrZero(NFAg.Ide.cNF, 7)));
+    ((Copy(chaveNFGas, 1, 2) <> IntToStrZero(NFGas.Ide.cUF, 2)) or
+    (Copy(chaveNFGas, 3, 2)  <> Copy(FormatFloat('0000', wAno), 3, 2)) or
+    (Copy(chaveNFGas, 5, 2)  <> FormatFloat('00', wMes)) or
+    (Copy(chaveNFGas, 7, 14) <> PadLeft(OnlyCPFCNPJAlphaNum(NFGas.Emit.CNPJ), 14, '0')) or
+    (Copy(chaveNFGas, 21, 2) <> IntToStrZero(NFGas.Ide.modelo, 2)) or
+    (Copy(chaveNFGas, 23, 3) <> IntToStrZero(NFGas.Ide.serie, 3)) or
+    (Copy(chaveNFGas, 26, 9) <> IntToStrZero(NFGas.Ide.nNF, 9)) or
+    (Copy(chaveNFGas, 35, 1) <> TipoEmissaoToStr(NFGas.Ide.tpEmis)) or
+    (Copy(chaveNFGas, 36, 1) <> SiteAutorizadorToStr(NFGas.Ide.nSiteAutoriz)) or
+    (Copy(chaveNFGas, 37, 7) <> IntToStrZero(NFGas.Ide.cNF, 7)));
   {*)}
 end;
 
 function TNotaFiscal.GetConfirmada: Boolean;
 begin
-  Result := TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg).CstatConfirmada(
-    FNFAg.procNFAg.cStat);
+  Result := TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas).CstatConfirmada(
+    FNFGas.procNFGas.cStat);
 end;
 
 function TNotaFiscal.GetcStat: Integer;
 begin
-  Result := FNFAg.procNFAg.cStat;
+  Result := FNFGas.procNFGas.cStat;
 end;
 
 function TNotaFiscal.GetProcessada: Boolean;
 begin
-  Result := TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg).CstatProcessado(
-    FNFAg.procNFAg.cStat);
+  Result := TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas).CstatProcessado(
+    FNFGas.procNFGas.cStat);
 end;
 
 function TNotaFiscal.GetCancelada: Boolean;
 begin
-  Result := TACBrNFAg(TNotasFiscais(Collection).ACBrNFAg).CstatCancelada(
-    FNFAg.procNFAg.cStat);
+  Result := TACBrNFGas(TNotasFiscais(Collection).ACBrNFGas).CstatCancelada(
+    FNFGas.procNFGas.cStat);
 end;
 
 function TNotaFiscal.GetMsg: string;
 begin
-  Result := FNFAg.procNFAg.xMotivo;
+  Result := FNFGas.procNFGas.xMotivo;
 end;
 
 function TNotaFiscal.GetNumID: string;
 begin
-  Result := RemoverLiteralChave(NFAg.infNFAg.ID);
+  Result := RemoverLiteralChave(NFGas.infNFGas.ID);
 end;
 
 function TNotaFiscal.GetXMLAssinado: string;
@@ -690,7 +690,6 @@ begin
   { Garante que o XML informado está em UTF8, se ele realmente estiver, nada
     será modificado por "ConverteXMLtoUTF8"  (mantendo-o "original") }
   XMLUTF8 := ConverteXMLtoUTF8(AValue);
-
   FXMLOriginal := XMLUTF8;
 
   if XmlEstaAssinado(FXMLOriginal) then
@@ -703,13 +702,13 @@ end;
 
 constructor TNotasFiscais.Create(AOwner: TPersistent; ItemClass: TCollectionItemClass);
 begin
-  if not (AOwner is TACBrNFAg) then
-    raise EACBrNFAgException.Create('AOwner deve ser do tipo TACBrNFAg');
+  if not (AOwner is TACBrNFGas) then
+    raise EACBrNFGasException.Create('AOwner deve ser do tipo TACBrNFGas');
 
   inherited Create(AOwner, ItemClass);
 
-  FACBrNFAg := TACBrNFAg(AOwner);
-  FConfiguracoes := TACBrNFAg(FACBrNFAg).Configuracoes;
+  FACBrNFGas := TACBrNFGas(AOwner);
+  FConfiguracoes := TACBrNFGas(FACBrNFGas).Configuracoes;
 end;
 
 function TNotasFiscais.Add: TNotaFiscal;
@@ -719,18 +718,22 @@ end;
 
 procedure TNotasFiscais.Assinar;
 var
-  i: Integer;
+  I: Integer;
 begin
-  for i := 0 to Self.Count - 1 do
-    Self.Items[i].Assinar;
+  for I := 0 to Count - 1 do
+  begin
+    Items[I].Assinar;
+  end;
 end;
 
-procedure TNotasFiscais.GerarNFAg;
+procedure TNotasFiscais.GerarNFGas;
 var
-  i: Integer;
+  I: Integer;
 begin
-  for i := 0 to Self.Count - 1 do
-    Self.Items[i].GerarXML;
+  for I := 0 to Count - 1 do
+  begin
+    Items[I].GerarXML;
+  end;
 end;
 
 function TNotasFiscais.GetItem(Index: Integer): TNotaFiscal;
@@ -743,40 +746,40 @@ begin
   Result := 'NotaFiscal';
 end;
 
-procedure TNotasFiscais.VerificarDANFAg;
+procedure TNotasFiscais.VerificarDANFGas;
 begin
-  if not Assigned(TACBrNFAg(FACBrNFAg).DANFAg) then
-    raise EACBrNFAgException.Create('Componente DANFAg não associado.');
+  if not Assigned(TACBrNFGas(FACBrNFGas).DANFGas) then
+    raise EACBrNFGasException.Create('Componente DANFGas não associado.');
 end;
 
 procedure TNotasFiscais.Imprimir;
 begin
-  VerificarDANFAg;
-  TACBrNFAg(FACBrNFAg).DANFAg.ImprimirDANFAg(nil);
+  VerificarDANFGas;
+  TACBrNFGas(FACBrNFGas).DANFGas.ImprimirDANFGas(nil);
 end;
 
 procedure TNotasFiscais.ImprimirCancelado;
 begin
-  VerificarDANFAg;
-  TACBrNFAg(FACBrNFAg).DANFAg.ImprimirDANFAgCancelado(nil);
+  VerificarDANFGas;
+  TACBrNFGas(FACBrNFGas).DANFGas.ImprimirDANFGasCancelado(nil);
 end;
 
 procedure TNotasFiscais.ImprimirResumido;
 begin
-  VerificarDANFAg;
-  TACBrNFAg(FACBrNFAg).DANFAg.ImprimirDANFAgResumido(nil);
+  VerificarDANFGas;
+  TACBrNFGas(FACBrNFGas).DANFGas.ImprimirDANFGasResumido(nil);
 end;
 
 procedure TNotasFiscais.ImprimirPDF;
 begin
-  VerificarDANFAg;
-  TACBrNFAg(FACBrNFAg).DANFAg.ImprimirDANFAgPDF(nil);
+  VerificarDANFGas;
+  TACBrNFGas(FACBrNFGas).DANFGas.ImprimirDANFGasPDF(nil);
 end;
 
 procedure TNotasFiscais.ImprimirResumidoPDF;
 begin
-  VerificarDANFAg;
-  TACBrNFAg(FACBrNFAg).DANFAg.ImprimirDANFAgResumidoPDF(nil);
+  VerificarDANFGas;
+  TACBrNFGas(FACBrNFGas).DANFGas.ImprimirDANFGasResumidoPDF(nil);
 end;
 
 function TNotasFiscais.Insert(Index: Integer): TNotaFiscal;
@@ -806,7 +809,7 @@ begin
 
   if Self.Count < 1 then
   begin
-    Erros := 'Nenhuma NFAg carregada';
+    Erros := 'Nenhuma NFGas carregada';
     Result := False;
     Exit;
   end;
@@ -839,7 +842,7 @@ begin
 end;
 
 function TNotasFiscais.LoadFromFile(const CaminhoArquivo: string;
-  AGerarNFAg: Boolean): Boolean;
+  AGerarNFGas: Boolean): Boolean;
 var
   XMLUTF8: AnsiString;
   i, l: Integer;
@@ -847,7 +850,7 @@ begin
   XMLUTF8 := CarregarArquivo(CaminhoArquivo);
 
   l := Self.Count; // Indice da última nota já existente
-  Result := LoadFromString(String(XMLUTF8), AGerarNFAg);
+  Result := LoadFromString(String(XMLUTF8), AGerarNFGas);
 
   if Result then
   begin
@@ -858,64 +861,64 @@ begin
 end;
 
 function TNotasFiscais.LoadFromStream(AStream: TStringStream;
-  AGerarNFAg: Boolean): Boolean;
+  AGerarNFGas: Boolean): Boolean;
 var
   AXML: AnsiString;
 begin
   AStream.Position := 0;
   AXML := ReadStrFromStream(AStream, AStream.Size);
 
-  Result := Self.LoadFromString(String(AXML), AGerarNFAg);
+  Result := Self.LoadFromString(String(AXML), AGerarNFGas);
 end;
 
 function TNotasFiscais.LoadFromString(const AXMLString: string;
-  AGerarNFAg: Boolean): Boolean;
+  AGerarNFGas: Boolean): Boolean;
 var
-  ANFAgXML, XMLStr: AnsiString;
+  ANFGasXML, XMLStr: AnsiString;
   P, N: Integer;
 
-  function PosNFAg: Integer;
+  function PosNFGas: Integer;
   begin
-    Result := Pos('</NFAg>', XMLStr);
+    Result := Pos('</NFGas>', XMLStr);
   end;
 
 begin
-  // Verifica se precisa Converter de UTF8 para a string nativa da IDE //
   XMLStr := RemoverUTF8Bom(AXMLString);
   XMLStr := ConverteXMLtoNativeString(XMLStr);
   XMLStr := RemoverDeclaracaoXML(XMLStr);
 
-  N := PosNFAg;
+  N := PosNFGas;
+
   while N > 0 do
   begin
-    P := Pos('</nfagProc>', XMLStr);
+    P := Pos('</nfgasProc>', XMLStr);
 
     if P <= 0 then
-      P := Pos('</NFAgProc>', XMLStr);
+      P := Pos('</NFGasProc>', XMLStr);
 
     if P <= 0 then
-      P := Pos('</procNFAg>', XMLStr);  // NFAg obtida pelo Portal da Receita
+      P := Pos('</procNFGas>', XMLStr);  // NFGas obtida pelo Portal da Receita
 
     if P > 0 then
     begin
-      ANFAgXML := Copy(XMLStr, 1, P + 10);
-      XMLStr := Trim(Copy(XMLStr, P + 10, length(XMLStr)));
+      ANFGasXML := Copy(XMLStr, 1, P + 11);
+      XMLStr := Trim(Copy(XMLStr, P + 12, Length(XMLStr)));
     end
     else
     begin
-      ANFAgXML := Copy(XMLStr, 1, N + 6);
-      XMLStr := Trim(Copy(XMLStr, N + 6, length(XMLStr)));
+      ANFGasXML := Copy(XMLStr, 1, N + 7);
+      XMLStr := Trim(Copy(XMLStr, N + 8, Length(XMLStr)));
     end;
 
     with Self.Add do
     begin
-      LerXML(ANFAgXML);
+      LerXML(ANFGasXML);
 
-      if AGerarNFAg then // Recalcula o XML
+      if AGerarNFGas then // Recalcula o XML
         GerarXML;
     end;
 
-    N := PosNFAg;
+    N := PosNFGas;
   end;
 
   Result := Self.Count > 0;
@@ -934,7 +937,7 @@ begin
   Result := '';
 
   if Self.Count > 0 then
-    Result := Self.Items[0].GerarNFAgIni;
+    Result := Self.Items[0].GerarNFGasIni;
 end;
 
 function TNotasFiscais.GravarXML(const APathNomeArquivo: string): Boolean;

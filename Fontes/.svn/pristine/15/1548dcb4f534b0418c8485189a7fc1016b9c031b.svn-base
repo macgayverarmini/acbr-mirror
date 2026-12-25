@@ -5,7 +5,7 @@
 {                                                                              }
 { Direitos Autorais Reservados (c) 2026 Daniel Simoes de Almeida               }
 {                                                                              }
-{ Colaboradores nesse arquivo: Jonathas Duarte Pereira                         }
+{ Colaboradores nesse arquivo: Italo Giurizzato Junior                         }
 {                                                                              }
 {  Você pode obter a última versão desse arquivo na pagina do  Projeto ACBr    }
 { Componentes localizado em      http://www.sourceforge.net/projects/acbr      }
@@ -31,7 +31,7 @@
 {******************************************************************************}
 
 {******************************************************************************
-|* ACBrNFGas
+|* ACBrNFAg
 |*
 |* PROPÓSITO: Registro de Alterações
 ******************************************************************************}
@@ -42,30 +42,39 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+24/12/2026
+-- ACBrNFAgNotasFiscais --
+[-] ACBR-10509 - Corrigida a leitura do INI sem tpAmb, que gerava exceção em Produção e assumia Produção quando configurado em Homologação
+   Por: Renato Rubinho
+
 10/12/2026
--- ACBrNFGasNotasFiscais/ACBrNFGas.Classes/ACBrNFGas.IniReader/ACBrNFGas.IniWriter --
--- ACBrNFGas.XmlReader/ACBrNFGas.XmlWriter --
-[-] ACBr-10430: Correções visando a leitura e geração do INI e XML.
+-- ACBrNFAg.Classes/ACBrNFAg.IniReader/ACBrNFAg.XmlReader --
+[-] ACBr-10431: Correções visando a leitura do XML e do INI.
    Por: ArecoDesenv
+
+30/10/2026
+-- ACBrNFAg.XmlReader --
+[-] ACBr-10301: Alteração visando a leitura do campo tpCategoria que é opcional.
+   Por: Microsys Sistemas
 
 13/10/2026
 -- Diversos --
-[*] ACBr-10172: Alterações visando atender a NT 2026/004 versão 1.01
+[*] ACBr-10170: Alterações visando atender a NT 2026/004 versão 1.01
    Por: Italo Giurizzato Junior
 
-07/10/2026
+12/10/2026
+-- ACBrNFAgNotasFiscais/ACBrNFAg.XmlReader --
+[-] ACBr-10124: Correções visando realizar a leitura do XML.
+   Por: Leandro Vignoto
+
+06/10/2026
 -- Diversos --
-[*] ACBr-9957: Alterações visando atender a NT 2026/004 versão 1.00
+[*] ACBr-9955: Alterações visando atender a NT 2026/004 versão 1.00
    Por: Italo Giurizzato Junior
 
 01/09/2026
--- ACBrNFGas.Classes/ACBrNFGas.IniReader/ACBrNFGas.IniWriter/ACBrNFGas.XmlReader/ACBrNFGas.XmlWriter --
-[+] Inclusão do Pagamento Antecipado
-   Por: Italo Giurizzato Junior
-
-16/07/2026
--- Diversos --
-[*] Ajustes por conta das alterações nas untis especificas da RTC.
+-- ACBrNFAg.Classes/ACBrNFAg.IniReader/ACBrNFAg.IniWriter/ACBrNFAg.XmlReader/ACBrNFAg.XmlWriter --
+[+] Inclusão do Pagamento Antecipado.
    Por: Italo Giurizzato Junior
 
 07/07/2026
@@ -75,11 +84,11 @@ Símbolo : Significado
 
 03/07/2026
 -- Diversos --
-[+] Diversos ajustes no componente para que o mesmo passe a utilizar
+[+] Diversas implementações e ajustes no componente para que o mesmo passe a utilizar
     as units padrões para a RTC.
    Por: Italo Giurizzato Junior
 
-04/05/2026
+25/02/2026
 [+] Doação do componente para o Projeto ACBr (não esta 100%)
-   Por: Jonathas Duarte Pereira
+   Por: Italo Giurizzato Junior
 
