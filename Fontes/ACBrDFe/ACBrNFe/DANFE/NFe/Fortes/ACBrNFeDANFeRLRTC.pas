@@ -51,6 +51,10 @@ uses
   RLPDFFilter,
   RLFilters;
 
+const
+  cDuplicatasPorLinha = 3;
+  cCelulasPorDuplicata = 3;
+
 type
 
   { TfrlDANFeRLRTC }
@@ -62,19 +66,33 @@ type
     procedure FormDestroy(Sender: TObject);
   private
     FFontesAjustadas: Boolean;
+    FTitulosImpressos: array of TRLBand;
+    FBandaFatura: TRLBand;
+    FTopoCelulas: Integer;
+    FAlturaCelula: Integer;
+    FLinhasImpressas: Integer;
+    FFaturaIniciada: Boolean;
     procedure AdicionaInformacaoPDF;
     procedure AjustarEscala;
     procedure AjustarFontesControle(AControle: TWinControl);
     procedure AjustarEmitente;
     function LocalizarPorTag(AControle: TWinControl; ATag: Integer): TControl;
     class function CriarReport(ADANFe: TACBrNFeDANFeRL; ANFe: TNFe): TfrlDANFeRLRTC;
+    procedure rlbTituloBeforePrint(Sender: TObject; var PrintIt: Boolean);
+    procedure rlbTituloAfterPrint(Sender: TObject);
+    procedure rlbFaturaBeforePrint(Sender: TObject; var PrintIt: Boolean);
   protected
     fpNFe: TNFe;
     fpDANFe: TACBrNFeDANFeRL;
     fpRTC: TACBrNFeDANFeRTC;
     fpReportData: TACBrNFeReportData;
+    fpCelulasFatura: array of TRLPanel;
+    fpCelulasDuplicatas: array of TRLPanel;
+    fpLinhasDuplicatas: Integer;
 
     procedure AjustarFontes;
+    procedure PrepararTitulos(ABandaFatura: TRLBand; ATopoCelulas, AAlturaCelula: Integer);
+    function AlturaLivreFatura: Integer; virtual; abstract;
   public
     class procedure Imprimir(ADANFe: TACBrNFeDANFeRL; ANotas: array of TNFe);
     class procedure SalvarPDF(ADANFe: TACBrNFeDANFeRL; ANFe: TNFe; const AFile: String); overload;
@@ -90,6 +108,9 @@ uses
   ACBrUtil.Strings,
   ACBrUtil.DateTime,
   ACBrDFeReportFortes;
+
+type
+  THackRLBand = class(TRLBand);
 
 const
   { Valores padrão de TFonte (ACBrNFeDANFeRLClass) }
@@ -170,8 +191,11 @@ var
   LControle: TControl;
   LFonte: TFont;
   LFonteDANFe: TFonte;
+  LValorAlterado: Boolean;
 begin
   LFonteDANFe := fpDANFe.Fonte;
+  LValorAlterado := (LFonteDANFe.TamanhoFonteDemaisCampos <> cTamanhoFontePadrao) or
+    LFonteDANFe.Negrito or (LFonteDANFe.Nome = nfCourierNew);
 
   for I := 0 to (AControle.ControlCount - 1) do
   begin
@@ -223,6 +247,12 @@ begin
       if (LControle.Tag = 703) or (LControle.Tag = 704) then
         LFonte.Size := LFonte.Size - 1;
     end;
+
+    { Valor alinhado à direita passa para a esquerda, como no DANFE clássico:
+      com a fonte alterada, o texto pode passar da borda do quadro }
+    if LValorAlterado and (LControle.Tag = 703) and (LControle is TRLLabel) and
+       (TRLLabel(LControle).Alignment = taRightJustify) then
+      TRLLabel(LControle).Alignment := taLeftJustify;
   end;
 end;
 
@@ -231,6 +261,7 @@ var
   LRazao, LEndereco: TControl;
   LBitmap: TBitmap;
   LRazaoAlterada: Boolean;
+  LAltura, LAlturaLinha: Integer;
 begin
   { Razão social e endereço com fonte alterada ficam no quadro do emitente:
     o que não couber é cortado no quadro, como no DANFE clássico }
@@ -247,25 +278,124 @@ begin
      not (LRazao.Visible and LEndereco.Visible) or (LRazao.Parent <> LEndereco.Parent) then
     Exit;
 
-  { Razão social com altura para duas linhas da nova fonte }
-  if LRazaoAlterada then
-  begin
-    LBitmap := TBitmap.Create;
-    try
-      LBitmap.Width := 1;
-      LBitmap.Height := 1;
+  LBitmap := TBitmap.Create;
+  try
+    LBitmap.Width := 1;
+    LBitmap.Height := 1;
+
+    { Razão social com altura para duas linhas da nova fonte }
+    if LRazaoAlterada then
+    begin
       LBitmap.Canvas.Font.Assign(TRLMemo(LRazao).Font);
       TRLMemo(LRazao).AutoSize := False;
       LRazao.Height := Max(LRazao.Height, 2 * LBitmap.Canvas.TextHeight('Hg'));
-    finally
-      LBitmap.Free;
+    end;
+
+    { Endereço logo abaixo da razão social, até o fim do quadro, só com
+      linhas inteiras: a última linha não passa da borda do quadro }
+    LEndereco.Top := Max(LEndereco.Top, LRazao.Top + LRazao.Height);
+    TRLMemo(LEndereco).AutoSize := False;
+    LAltura := Max(0, LEndereco.Parent.Height - LEndereco.Top - 2);
+    LBitmap.Canvas.Font.Assign(TRLMemo(LEndereco).Font);
+    LAlturaLinha := LBitmap.Canvas.TextHeight('Hg');
+    if (LAlturaLinha > 0) then
+      LAltura := (LAltura div LAlturaLinha) * LAlturaLinha;
+    LEndereco.Height := LAltura;
+  finally
+    LBitmap.Free;
+  end;
+end;
+
+procedure TfrlDANFeRLRTC.PrepararTitulos(ABandaFatura: TRLBand;
+  ATopoCelulas, AAlturaCelula: Integer);
+var
+  I, LLinhasFolha: Integer;
+  LBand: TRLBand;
+begin
+  { Quando os quadros iniciais (btTitle) nao cabem na primeira folha, o Fortes
+    reimprime na folha seguinte os que ja foram impressos. Cada quadro deve
+    sair uma unica vez }
+  SetLength(FTitulosImpressos, 0);
+  for I := 0 to (RLNFe.ControlCount - 1) do
+  begin
+    if not (RLNFe.Controls[I] is TRLBand) then
+      Continue;
+
+    LBand := TRLBand(RLNFe.Controls[I]);
+    if (LBand.BandType = btTitle) then
+    begin
+      LBand.BeforePrint := rlbTituloBeforePrint;
+      LBand.AfterPrint := rlbTituloAfterPrint;
     end;
   end;
 
-  { Endereço logo abaixo da razão social, até o fim do quadro }
-  LEndereco.Top := Max(LEndereco.Top, LRazao.Top + LRazao.Height);
-  TRLMemo(LEndereco).AutoSize := False;
-  LEndereco.Height := Max(0, LEndereco.Parent.Height - LEndereco.Top - 2);
+  FBandaFatura := ABandaFatura;
+  FTopoCelulas := ATopoCelulas;
+  FAlturaCelula := AAlturaCelula;
+  FLinhasImpressas := 0;
+  FFaturaIniciada := False;
+  FBandaFatura.BeforePrint := rlbFaturaBeforePrint;
+  FBandaFatura.AfterPrint := nil;
+  LLinhasFolha := Max(1, (AlturaLivreFatura - FTopoCelulas - 1) div (FAlturaCelula - 1));
+  FBandaFatura.CarbonCopies := (fpLinhasDuplicatas div LLinhasFolha) + 2;
+end;
+
+procedure TfrlDANFeRLRTC.rlbFaturaBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+var
+  I, LAlturaLivre, LTopo, LLinhas, LRestantes, LLinha: Integer;
+begin
+  LRestantes := fpLinhasDuplicatas - FLinhasImpressas;
+  PrintIt := (not FFaturaIniciada) or (LRestantes > 0);
+  if not PrintIt then
+    Exit;
+
+  LTopo := FTopoCelulas;
+  if (not FFaturaIniciada) and (Length(fpCelulasFatura) > 0) then
+    LTopo := LTopo + (FAlturaCelula - 1);
+
+  LAlturaLivre := 0;
+  THackRLBand(FBandaFatura).HeightFits(0, LAlturaLivre);
+  LLinhas := (LAlturaLivre - LTopo - 1) div (FAlturaCelula - 1);
+  if (LLinhas < Min(LRestantes, 1)) then
+    LLinhas := (AlturaLivreFatura - LTopo - 1) div (FAlturaCelula - 1);
+  LLinhas := Max(Min(LLinhas, LRestantes), Min(LRestantes, 1));
+
+  for I := 0 to High(fpCelulasFatura) do
+    fpCelulasFatura[I].Visible := not FFaturaIniciada;
+
+  for I := 0 to High(fpCelulasDuplicatas) do
+  begin
+    LLinha := (I div (cDuplicatasPorLinha * cCelulasPorDuplicata)) - FLinhasImpressas;
+    fpCelulasDuplicatas[I].Visible := (LLinha >= 0) and (LLinha < LLinhas);
+    if fpCelulasDuplicatas[I].Visible then
+      fpCelulasDuplicatas[I].Top := LTopo + LLinha * (FAlturaCelula - 1);
+  end;
+
+  FBandaFatura.Height := LTopo + LLinhas * (FAlturaCelula - 1) + 1;
+  FLinhasImpressas := FLinhasImpressas + LLinhas;
+  FFaturaIniciada := True;
+end;
+
+procedure TfrlDANFeRLRTC.rlbTituloBeforePrint(Sender: TObject;
+  var PrintIt: Boolean);
+var
+  I: Integer;
+begin
+  for I := 0 to High(FTitulosImpressos) do
+  begin
+    if (FTitulosImpressos[I] = Sender) then
+    begin
+      PrintIt := False;
+      Exit;
+    end;
+  end;
+end;
+
+procedure TfrlDANFeRLRTC.rlbTituloAfterPrint(Sender: TObject);
+begin
+  SetLength(FTitulosImpressos, Length(FTitulosImpressos) + 1);
+  FTitulosImpressos[High(FTitulosImpressos)] := TRLBand(Sender);
 end;
 
 function TfrlDANFeRLRTC.LocalizarPorTag(AControle: TWinControl; ATag: Integer): TControl;

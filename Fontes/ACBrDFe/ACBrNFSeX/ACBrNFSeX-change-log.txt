@@ -42,6 +42,32 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+28/12/2026
+-- ACBrNFSeXGravarXml_ABRASFv1/ACBrNFSeXGravarXml_ABRASFv2/Betha.GravarXml --
+[*] Remoção de hint.
+   Por: Italo Giurizzato Junior
+-- WebISS.GravarXml/WebISS.LerXml --
+[+] ACBR-10363 - Implementado a leitura e a escrita do grupo InfoPisCofins e seus campos.
+   Por: Italo Giurizzato Junior
+-- PadraoNacional.GravarXml --
+[*] Atualiza a mensagem da validação do finNFSe para melhor refletir a situação atual do campo em relação as publicações da NT, dos releases e dos schemas.
+   Por: Diego Folieni
+-- ACBrNFSeX/ACBrNFSeXWebservicesResponse/PadraoNacional.Provider --
+[*] ACBR-10125 - Ajustes para que o ConsultarDFe funcione também com CPF e não somente com CNPJ.
+   Por: galegoga/CS Time Com/Alisson Suart
+-- PadraoNacional.GravarXml --
+[*] ACBR-10109 - Alterado as condições para alimentar os campos: cLocIncid e xLocIncid.
+   Por: Paulo Sergio de Almeida
+-- ACBrNFSeXServicos --
+[*] ACBR-10147 - O município de Barão de Cocais/MG, passou a utiliza a API do provedor SigCorp.
+   Por: Italo Giurizzato Junior
+[*] ACBR-9696 - O município de Itaitinga/CE, mudou de provedor agora é SSInformatica.
+   Por: max datasistema
+[*] ACBR-10513 - Revertido a alteração no município de Paulista/PE ele continua com o provedor Giss.
+   Por: Italo Giurizzato Junior
+[*] ACBR-10513 - O município de Paulista/PE aderiu ao Padrão Nacional
+   Por: Eduardo Zanon
+
 23/12/2026
 -- ACBrNFSeXServicos --
 [*] ACBR-105467 - O município de Jandaia do Sul/PR aderiu ao Padrão Nacional
