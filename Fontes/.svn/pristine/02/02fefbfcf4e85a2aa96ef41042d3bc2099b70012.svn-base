@@ -44,6 +44,50 @@ Símbolo : Significado
 [*]     : Recurso modificado/melhorado
 [-]     : Correção de Bug (assim esperamos)
 
+29/12/2026
+-- ACBrNFe.JSONReader --
+[*] Remoção de Hint.
+-- ACBrNFe.XmlWriter --
+[*] ACBR-10552 - Alterações visando gerar ou não gerar os grupos ICMS e ICMSUFDest
+    com base nas exceções acrescentadas nas regras: N01-10, NA01-20 e NA01-30.
+   Por: Italo Giurizzato Junior
+-- ACBrNFe.Classes --
+[+] NT 2026.005 item 2.4: nova propriedade Det[i].Imposto.EspelhoDevolucao
+    (TEspelhoDevolucao), com CRT e tpRegimeIBSCBS do emitente da nota
+    original referenciada. Nas notas de devolucao (finNFe=4), credito
+    (tpNFCredito 03 e 06) e debito (tpNFDebito 09), quando informado, o
+    espelho define os grupos gIBSCBS e gTribSN de cada item no lugar da
+    configuracao GerargIBSCBSEgTribSN. A propriedade somente leitura
+    DefinidoInformacoes indica se o espelho foi informado; Resetar limpa.
+-- ACBrNFe.XmlWriter --
+[*] Geracao dos grupos gIBSCBS e gTribSN por item a partir do espelho de
+    devolucao, quando informado. O gTribSN dos totais e gerado se ao menos
+    um item gerar o gTribSN. Com CST 620 o gTribSN nao e gerado, tambem com
+    espelho.
+-- ACBrNFe.XmlReader --
+[+] Ao carregar o XML de uma nota de devolucao, credito 03/06 ou debito 09,
+    o espelho de cada item e deduzido pelos grupos gIBSCBS/gIBSSN/gCBSSN
+    presentes, para que a nota regerada (ex.: ao assinar) mantenha a mesma
+    estrutura. A deducao reproduz a estrutura, nao necessariamente o CRT e
+    o tpRegimeIBSCBS reais da nota original.
+-- ACBrNFe.IniReader / ACBrNFe.IniWriter --
+[+] Nova secao [EspelhoDevolucaoNNN] (CRT e tpRegimeIBSCBS) por item.
+    A secao so e gravada quando o espelho foi informado. Na leitura, o CRT
+    e obrigatorio quando a secao existe; secao sem chaves e ignorada. As
+    mensagens de erro indicam a secao com problema.
+   Por: Diego Folieni
+-- ACBrNFeWebServices --
+[*] ACBR-10554 - Incluída mais uma condição para determinar o uso da SVRS para os 
+    contribuintes exclusivos do IBS/CBS.
+    Conforme NT 2026/007 versão 1.12 Contribuintes estabelecidos no Rio Grande do Sul 
+    devem utilizar os Web Services da SEFAZ RS, enquanto Contribuintes estabelecidos 
+    nas demais Unidades Federadas (exceto RS) devem utilizar os Web Services da Sefaz 
+    Virtual do Rio Grande do Sul (SVRS).
+    Para que a consulta e envio de eventos sejam realizados no webservice correto se faz
+    necessário carregar o XML da nota que se deseja consultar ou que se pretende enviar
+    um evento.  
+   Por: Italo Giurizzato Junior
+
 28/12/2026
 -- ACBrNFeWebServices --
 [-] ACBR-10460 - DistribuicaoDFe: a propriedade ListaArqs volta a ser alimentada quando Arquivos.Salvar for False,
