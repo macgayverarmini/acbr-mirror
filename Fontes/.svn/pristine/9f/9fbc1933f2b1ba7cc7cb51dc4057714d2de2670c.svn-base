@@ -1572,11 +1572,13 @@ begin
   else
     URL := GetWebServiceURL(AMetodo);
 
-  if AMetodo in [tmRecepcionar, tmGerar, tmRecepcionarSincrono] then
+  if AMetodo in [tmRecepcionar, tmGerar, tmRecepcionarSincrono, tmEnviarEvento] then
   begin
     ConfigGeral.FormatoArqEnvio := tfaXml;
     AMimeType := 'application/xml';
     Method := 'POST';
+    if Path <> '' then
+      URL := URL + Path;
   end
   else if AMetodo in [tmConsultarLote, tmConsultarSituacao, tmConsultarNFSePorRps, tmConsultarNFSePorChave] then
   begin
@@ -1798,13 +1800,13 @@ end;
 
 function TACBrNFSeProviderSigCorpAPIPropria.PrepararArquivoEnvio(const aXml: string; aMetodo: TMetodo): string;
 begin
-  if aMetodo in [tmGerar, tmRecepcionar, tmRecepcionarSincrono] then
-  begin
-    Result := aXml;
-    Method := 'POST';
-  end
-  else
-    Result := inherited PrepararArquivoEnvio(aXml, aMetodo);
+  Result := aXml;
+  Method := 'POST';
+
+  case aMetodo of
+    tmGerar, tmRecepcionar, tmRecepcionarSincrono : Path := '/recepcao';
+    tmEnviarEvento  : Path := '/evento';
+  end;
 end;
 
 procedure TACBrNFSeProviderSigCorpAPIPropria.PrepararConsultaNFSeporRps(
@@ -1832,7 +1834,7 @@ begin
   end;
 
   Response.Protocolo := FUltimoProtocolo;
-  Path := '/' + FUltimoProtocolo;
+  Path := '/consulta/' + FUltimoProtocolo;
   Response.ArquivoEnvio := Path;
   Method := 'GET';
 end;
@@ -1857,7 +1859,7 @@ begin
     Exit;
   end;
 
-  Path := '/' + Trim(Response.Protocolo);
+  Path := '/consulta/' + Trim(Response.Protocolo);
   Response.ArquivoEnvio := Path;
   Method := 'GET';
 end;
@@ -2176,12 +2178,26 @@ begin
 end;
 
 procedure TACBrNFSeProviderSigCorpAPIPropria.TratarRetornoEnviarEvento(Response: TNFSeEnviarEventoResponse);
+const
+  CStatusRegistrado = 'cancelamento_registrado';
 var
   Document: TACBrJSONObject;
-  Status: string;
+  Codigo, Mensagem: string;
   AErro: TNFSeEventoCollectionItem;
+
+  function LerTexto(const ANome: string): string;
+  begin
+    // AsString gera exceção quando o campo é uma lista ou um objeto
+    try
+      Result := Trim(Document.AsString[ANome]);
+    except
+      Result := '';
+    end;
+  end;
+
 begin
   Response.Sucesso := False;
+  Response.Situacao := '';
 
   if Response.ArquivoRetorno = '' then
   begin
@@ -2194,20 +2210,37 @@ begin
   try
     Document := TACBrJsonObject.Parse(Response.ArquivoRetorno);
     try
-      if Document <> nil then
-      begin
-        try
-          Status := Trim(Document.AsString['status']);
-        except
-          Status := '';
-        end;
+      Response.Situacao := LerTexto('status');
 
-        if Status <> '' then
+      // Sem o registro do cancelamento deve haver ao menos um erro, pois a
+      // classe base considera sucesso quando a lista de erros está vazia.
+      if not SameText(Response.Situacao, CStatusRegistrado) then
+      begin
+        // Lista de erros, por exemplo em "message" (HTTP 400)
+        ProcessarMensagemDeErros(Document, Response, 'erros');
+
+        // Erro único na raiz do retorno: "codigo" e "mensagem" (HTTP 422) ou
+        // somente "message" (HTTP 404)
+        if Response.Erros.Count = 0 then
         begin
-          Response.Situacao := Status;
-          Response.Sucesso := True;
-        end
+          Codigo := LerTexto('codigo');
+          if Codigo = '' then
+            Codigo := Cod201;
+
+          Mensagem := LerTexto('mensagem');
+          if Mensagem = '' then
+            Mensagem := LerTexto('message');
+          if Mensagem = '' then
+            Mensagem := ACBrStr('Cancelamento não registrado pelo provedor: ') +
+                        Response.ArquivoRetorno;
+
+          AErro := Response.Erros.New;
+          AErro.Codigo := Codigo;
+          AErro.Descricao := Mensagem;
+        end;
       end;
+
+      Response.Sucesso := (Response.Erros.Count = 0);
     finally
       Document.Free;
     end;

@@ -475,6 +475,8 @@ Params=APIPropria:|ServicosPadraoNacional:ConsultarNFSePorChave,ConsultarEvento,
 Versao=1.01
 ProVersaoNT=0
 HomVersaoNT=0
+ProRecepcionar=https://webservice.meumunicipio.online/v1/nfse
+HomRecepcionar=https://qa-webservice.meumunicipio.online/v1/nfse
 
 [SigISSWeb]
 HomRecepcionar=https://wshml.sigissweb.com/
@@ -6309,9 +6311,7 @@ Provedor=PadraoNacional
 Nome=Barbalha
 UF=CE
 Provedor=SpeedGov
-Versao=1.00
-Params=*
-ProRecepcionar=http://www.speedgov.com.br/wsbar/Nfes
+ProRecepcionar=https://tributario.speedgov.com.br/barbalha/api/v1/nfse
 
 [2301950]
 Nome=Barreira
@@ -14520,10 +14520,6 @@ Provedor=Betha
 Nome=Barao de Cocais
 UF=MG
 Provedor=SigCorp
-ProRecepcionar=https://webservice.meumunicipio.online/v1/nfse/recepcao
-ProConsultarLote=https://webservice.meumunicipio.online/v1/nfse/consulta
-HomRecepcionar=https://qa-webservice.meumunicipio.online/v1/nfse/recepcao
-HomConsultarLote=https://qa-webservice.meumunicipio.online/v1/nfse/consulta
 
 [3105509]
 Nome=Barao do Monte Alto
@@ -16505,10 +16501,6 @@ Provedor=PadraoNacional
 Nome=Ipatinga
 UF=MG
 Provedor=SigCorp
-ProRecepcionar=https://webservice.meumunicipio.online/v1/nfse/recepcao
-ProConsultarLote=https://webservice.meumunicipio.online/v1/nfse/consulta
-HomRecepcionar=https://qa-webservice.meumunicipio.online/v1/nfse/recepcao
-HomConsultarLote=https://qa-webservice.meumunicipio.online/v1/nfse/consulta 
 
 [3131406]
 Nome=Ipiacu
@@ -21723,10 +21715,6 @@ ProRecepcionar=https://ws-capivari.giss.com.br/service-ws/nf/nfse-ws
 Nome=Caraguatatuba
 UF=SP
 Provedor=SigCorp
-ProRecepcionar=https://webservice.meumunicipio.online/v1/nfse/recepcao
-ProConsultarLote=https://webservice.meumunicipio.online/v1/nfse/consulta
-HomRecepcionar=https://qa-webservice.meumunicipio.online/v1/nfse/recepcao
-HomConsultarLote=https://qa-webservice.meumunicipio.online/v1/nfse/consulta
 
 [3510609]
 Nome=Carapicuiba
@@ -22688,10 +22676,6 @@ HomRecepcionar=https://homologacao.siltecnologia.com.br/tbitapevi/services/NotaF
 Nome=Itapira
 UF=SP
 Provedor=SigCorp
-ProRecepcionar=https://webservice.meumunicipio.online/v1/nfse/recepcao
-ProConsultarLote=https://webservice.meumunicipio.online/v1/nfse/consulta
-HomRecepcionar=https://qa-webservice.meumunicipio.online/v1/nfse/recepcao
-HomConsultarLote=https://qa-webservice.meumunicipio.online/v1/nfse/consulta
 
 [3522653]
 Nome=Itapirapua Paulista
@@ -25017,10 +25001,6 @@ ProRecepcionar=http://45.171.123.100:5661/IssWeb-ejb/IssWebWS/IssWebWS
 Nome=Tremembe
 UF=SP
 Provedor=SigCorp
-ProRecepcionar=https://webservice.meumunicipio.online/v1/nfse/recepcao
-ProConsultarLote=https://webservice.meumunicipio.online/v1/nfse/consulta
-HomRecepcionar=https://qa-webservice.meumunicipio.online/v1/nfse/recepcao
-HomConsultarLote=https://qa-webservice.meumunicipio.online/v1/nfse/consulta
 
 [3554904]
 Nome=Tres Fronteiras
@@ -25346,7 +25326,8 @@ HomRecepcionar=https://ws-arapoti.atende.net/?pg=rest&service=WNERestServiceNFSe
 [4101655]
 Nome=Arapua
 UF=PR
-Provedor=
+Provedor=Equiplano
+Params=CodigoCidade:143
 
 [4101705]
 Nome=Araruna
@@ -25464,7 +25445,8 @@ Provedor=PadraoNacional
 [4103040]
 Nome=Boa Ventura de Sao Roque
 UF=PR
-Provedor=
+Provedor=Equiplano
+Params=CodigoCidade:129
 
 [4103057]
 Nome=Boa Vista da Aparecida
@@ -25609,7 +25591,8 @@ Provedor=PadraoNacional
 [4104402]
 Nome=Candido de Abreu
 UF=PR
-Provedor=
+Provedor=Equiplano
+Params=CodigoCidade:108
 
 [4104428]
 ; Incluído em 21/10/2024
@@ -25757,7 +25740,8 @@ Provedor=PadraoNacional
 [4106456]
 Nome=Coronel Domingos Soares
 UF=PR
-Provedor=
+Provedor=Equiplano
+Params=CodigoCidade:154
 
 [4106506]
 Nome=Coronel Vivida
@@ -26749,7 +26733,8 @@ HomRecepcionar=https://palmeira.oxy.elotech.com.br/iss-ws/nfse203.wsdl
 [4117800]
 Nome=Palmital
 UF=PR
-Provedor=
+Provedor=Equiplano
+Params=CodigoCidade:38
 
 [4117909]
 Nome=Palotina
@@ -27247,7 +27232,8 @@ Provedor=PadraoNacional
 [4123857]
 Nome=Santa Maria do Oeste
 UF=PR
-Provedor=
+Provedor=Equiplano
+Params=CodigoCidade:84
 
 [4123907]
 Nome=Santa Mariana
@@ -29584,24 +29570,7 @@ Provedor=PadraoNacional
 [4301008]
 Nome=Arroio do Meio
 UF=RS
-Provedor=Tecnos
-Versao=2.01
-ProRecepcionar=*
-ProConsultarLote=http://arroiodomeio.nfse-tecnos.com.br:9097/ConsultaLoteRPS.asmx
-ProConsultarNFSeRps=http://arroiodomeio.nfse-tecnos.com.br:9095/ConsultaNFSePorRPS.asmx
-ProConsultarNFSePorFaixa=http://arroiodomeio.nfse-tecnos.com.br:9096/ConsultaNFSePorFaixa.asmx
-ProCancelarNFSe=http://arroiodomeio.nfse-tecnos.com.br:9098/CancelamentoNFSe.asmx
-ProRecepcionarSincrono=http://arroiodomeio.nfse-tecnos.com.br:9091/EnvioLoteRPSSincrono.asmx
-ProGerarNFSe=*
-ProSubstituirNFSe=http://arroiodomeio.nfse-tecnos.com.br:9086/SubstituicaoNFSe.asmx
-HomRecepcionar=*
-HomConsultarLote=http://homologaarroio.nfse-tecnos.com.br:9097/ConsultaLoteRPS.asmx
-HomConsultarNFSeRps=http://homologaarroio.nfse-tecnos.com.br:9095/ConsultaNFSePorRPS.asmx
-HomConsultarNFSePorFaixa=http://homologaarroio.nfse-tecnos.com.br:9096/ConsultaNFSePorFaixa.asmx
-HomCancelarNFSe=http://homologaarroio.nfse-tecnos.com.br:9098/CancelamentoNFSe.asmx
-HomRecepcionarSincrono=http://homologaarroio.nfse-tecnos.com.br:9091/EnvioLoteRPSSincrono.asmx
-HomGerarNFSe=*
-HomSubstituirNFSe=http://homologaarroio.nfse-tecnos.com.br:9086/SubstituicaoNFSe.asmx
+Provedor=PadraoNacional
 
 [4301057]
 Nome=Arroio do Sal
@@ -31559,7 +31528,8 @@ Provedor=ABase
 [4314605]
 Nome=Piratini
 UF=RS
-Provedor=PadraoNacional
+Provedor=Pronim
+ProRecepcionar=https://webapp1-piratini.cidade360.cloud/Nfse.Api/NotaNacional
 
 [4314704]
 Nome=Planalto
@@ -31703,10 +31673,6 @@ Provedor=PadraoNacional
 Nome=Rio Grande
 UF=RS
 Provedor=SigCorp
-ProRecepcionar=https://webservice.meumunicipio.online/v1/nfse/recepcao
-ProConsultarLote=https://webservice.meumunicipio.online/v1/nfse/consulta
-HomRecepcionar=https://qa-webservice.meumunicipio.online/v1/nfse/recepcao
-HomConsultarLote=https://qa-webservice.meumunicipio.online/v1/nfse/consulta 
 
 [4315701]
 Nome=Rio Pardo
@@ -32236,13 +32202,7 @@ HomRecepcionar=https://sim.digifred.net.br/saovicentedosul_homolog/nfse/ws/princ
 [4319901]
 Nome=Sapiranga
 UF=RS
-Provedor=DBSeller
-Versao=2.04
-Params=*
-ProRecepcionar=https://nfse.sapiranga.rs.gov.br/webservice/index/producao
-HomRecepcionar=https://hom.nfse.sapiranga.rs.gov.br/webservice/index/producao
-ProNameSpace=https://nfse.sapiranga.rs.gov.br/webservice/index/producao
-HomNameSpace=https://hom.nfse.sapiranga.rs.gov.br/webservice/index/producao
+Provedor=PadraoNacional
 
 [4320008]
 Nome=Sapucaia do Sul
